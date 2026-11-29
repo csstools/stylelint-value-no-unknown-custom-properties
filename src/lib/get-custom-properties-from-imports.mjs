@@ -1,16 +1,15 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import postcss from 'postcss';
 import getCustomPropertiesFromRoot from './get-custom-properties-from-root.mjs';
 
 /* Get Custom Properties from CSS File
 /* ========================================================================== */
 
-async function getCustomPropertiesFromCSSFile(from, resolver) {
+async function getCustomPropertiesFromCSSFile(from, resolver, postcss) {
 	const css = await fs.readFile(from, 'utf-8');
 	const root = postcss.parse(css, { from });
 
-	return await getCustomPropertiesFromRoot(root, resolver);
+	return await getCustomPropertiesFromRoot(root, resolver, postcss);
 }
 
 /* Get Custom Properties from Object
@@ -48,7 +47,7 @@ async function getCustomPropertiesFromJSFile(from) {
 /* Get Custom Properties from Sources
 /* ========================================================================== */
 
-export default function getCustomPropertiesFromSources(sources, resolver) {
+export default function getCustomPropertiesFromSources(sources, resolver, postcss) {
 	return sources.map(source => {
 		if (source instanceof Promise) {
 			return source;
@@ -75,7 +74,7 @@ export default function getCustomPropertiesFromSources(sources, resolver) {
 		const { type, from } = await source;
 
 		if (type === 'css') {
-			return Object.assign(await customProperties, await getCustomPropertiesFromCSSFile(from, resolver));
+			return Object.assign(await customProperties, await getCustomPropertiesFromCSSFile(from, resolver, postcss));
 		}
 
 		if (type === 'js' || type === 'mjs' || type === 'cjs') {

@@ -7,6 +7,8 @@
 [Stylelint Value No Unknown Custom Properties] is a [stylelint] rule to disallow usage of
 unknown custom properties.
 
+> Use the built-in [`no-unknown-custom-properties`](https://stylelint.io/user-guide/rules/no-unknown-custom-properties/) rule instead.
+
 ## Usage
 
 Add [stylelint] and [Stylelint Value No Unknown Custom Properties] to your project.

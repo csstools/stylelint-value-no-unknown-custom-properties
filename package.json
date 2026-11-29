@@ -1,6 +1,6 @@
 {
   "name": "stylelint-value-no-unknown-custom-properties",
-  "version": "6.1.1",
+  "version": "7.0.0",
   "description": "A stylelint rule to disallow usage of unknown custom properties",
   "author": "Jonathan Neal <jonathantneal@hotmail.com>",
   "license": "CC0-1.0",
@@ -17,18 +17,18 @@
     "test": "node --test index.test.mjs"
   },
   "engines": {
-    "node": ">=18.12.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "dependencies": {
     "postcss-value-parser": "^4.2.0",
-    "resolve": "^1.22.8"
+    "resolve": "^1.22.14"
   },
   "devDependencies": {
-    "stylelint": "^16.26.1",
-    "stylelint-test-rule-node": "^0.4.0"
+    "stylelint": "^18.0.0",
+    "stylelint-test-rule-node": "^2.0.0"
   },
   "peerDependencies": {
-    "stylelint": ">=16"
+    "stylelint": "> 18"
   },
   "keywords": [
     "stylelint",

@@ -14,11 +14,6 @@ const ruleFunction = (method, opts) => {
 	const importFrom = [].concat(Object(opts).importFrom || []);
 	const resolver = Object(opts).resolver || {};
 
-	// promise any custom selectors are imported
-	const customPropertiesPromise = isMethodEnabled(method)
-		? getCustomPropertiesFromImports(importFrom, resolver)
-		: {};
-
 	return async (root, result) => {
 		// validate the method
 		const isMethodValid = stylelint.utils.validateOptions(result, ruleName, {
@@ -31,8 +26,8 @@ const ruleFunction = (method, opts) => {
 		if (isMethodValid && isMethodEnabled(method)) {
 			// all custom properties from the file and imports
 			const customProperties = Object.assign(
-				await customPropertiesPromise,
-				await getCustomPropertiesFromRoot(root, resolver),
+				await getCustomPropertiesFromImports(importFrom, resolver, result.stylelint.postcss),
+				await getCustomPropertiesFromRoot(root, resolver, result.stylelint.postcss),
 			);
 
 			// validate the css root

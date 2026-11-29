@@ -1,11 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import postcss from 'postcss';
 import valueParser from 'postcss-value-parser';
 import { resolveId } from './resolve-id.mjs';
 
 // return custom selectors from the css root, conditionally removing them
-export default async function getCustomPropertiesFromRoot(root, resolver) {
+export default async function getCustomPropertiesFromRoot(root, resolver, postcss) {
 	// initialize custom selectors
 	let customProperties = Object(null);
 
@@ -24,14 +23,14 @@ export default async function getCustomPropertiesFromRoot(root, resolver) {
 		}
 
 		if (path.isAbsolute(fileName)) {
-			importPromises.push(getCustomPropertiesFromCSSFile(fileName, resolver));
+			importPromises.push(getCustomPropertiesFromCSSFile(fileName, resolver, postcss));
 		} else {
 			const promise = resolveId(fileName, sourceDir, {
 				paths: resolver.paths,
 				extensions: resolver.extensions,
 				moduleDirectories: resolver.moduleDirectories,
 			})
-				.then((filePath) => getCustomPropertiesFromCSSFile(filePath, resolver))
+				.then((filePath) => getCustomPropertiesFromCSSFile(filePath, resolver, postcss))
 				.catch(() => {});
 
 			importPromises.push(promise);
@@ -126,12 +125,12 @@ export default async function getCustomPropertiesFromRoot(root, resolver) {
 	return customProperties;
 }
 
-async function getCustomPropertiesFromCSSFile(from, resolver) {
+async function getCustomPropertiesFromCSSFile(from, resolver, postcss) {
 	try {
 		const css = await fs.readFile(from, 'utf8');
 		const root = postcss.parse(css, { from });
 
-		return await getCustomPropertiesFromRoot(root, resolver);
+		return await getCustomPropertiesFromRoot(root, resolver, postcss);
 	} catch (e) {
 		return {};
 	}
