@@ -1,5 +1,12 @@
 # Changes to Stylelint Value No Unknown Custom Properties
 
+### 7.0.0
+
+- Updated: peer `stylelint` to `> 18` (breaking)
+- Updated: Node.js to `^22.22.2 || ^24.15.0 || >=26.0.0` (breaking)
+- Updated: use the PostCSS instance from the Stylelint result
+- Updated: dependencies
+
 ### 6.1.1 (Jan 21, 2026)
 
 - Remove rogue `console.log` call
